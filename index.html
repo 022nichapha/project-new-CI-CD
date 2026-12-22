@@ -4,23 +4,26 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bye! - Deployed via CI/CD</title>
+    <title>Jump Game - Deployed via CI/CD</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
     <div class="card">
         <div class="badge">Live on GitHub Pages</div>
-        <h1>👋 Bye!</h1>
-        <p>โปรเจกต์นี้ถูก Deploy อัตโนมัติด้วย <strong>GitHub Actions (CI/CD)</strong></p>
+        <h1>🎮 Jump Game!</h1>
+        <p>กด <strong>Spacebar</strong> / <strong>ลูกศรขึ้น</strong> หรือ <strong>แตะกล่องเกม</strong> เพื่อกระโดด</p>
 
-        <div class="counter-box">
-            <p>ลองกดปุ่มเพื่อทดสอบ JavaScript</p>
-            <div id="count">0</div>
-            <div class="buttons">
-                <button id="decreaseBtn" class="btn secondary">-</button>
-                <button id="resetBtn" class="btn outline">Reset</button>
-                <button id="increaseBtn" class="btn primary">+</button>
+        <div class="score-board">
+            <span>Score: <strong id="score">0</strong></span>
+            <span>Best: <strong id="highScore">0</strong></span>
+        </div>
+
+        <div class="game-container" id="gameContainer">
+            <canvas id="gameCanvas" width="600" height="200"></canvas>
+            <div class="overlay" id="overlay">
+                <p id="overlayText">พร้อมแล้วใช่ไหม?</p>
+                <button id="startBtn" class="btn primary">เริ่มเกม</button>
             </div>
         </div>
 
