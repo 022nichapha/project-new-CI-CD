@@ -1,0 +1,24 @@
+{
+  "name": "bye-project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "script.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/022nichapha/project-new-CI-CD.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/022nichapha/project-new-CI-CD/issues"
+  },
+  "homepage": "https://github.com/022nichapha/project-new-CI-CD#readme",
+  "devDependencies": {
+    "vite": "^8.4.5"
+  }
+}

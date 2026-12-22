@@ -4,36 +4,81 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Jump Game - Deployed via CI/CD</title>
+    <title>Mini Game Hub - Deployed via CI/CD</title>
     <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <div class="card">
-        <div class="badge">Live on GitHub Pages</div>
-        <h1>🎮 Jump Game!</h1>
-        <p>กด <strong>Spacebar</strong> / <strong>ลูกศรขึ้น</strong> หรือ <strong>แตะกล่องเกม</strong> เพื่อกระโดด</p>
+    <div class="container">
+        <header class="header">
+            <div class="badge">✨ Live on GitHub Pages</div>
+            <h1>🎮 Mini Game Hub</h1>
+            <p class="subtitle">เลือกเกมที่อยากเล่นได้เลย — อัปเดตอัตโนมัติด้วย <strong>GitHub Actions (CI/CD)</strong>
+            </p>
 
-        <div class="score-board">
-            <span>Score: <strong id="score">0</strong></span>
-            <span>Best: <strong id="highScore">0</strong></span>
-        </div>
+            <!-- เมนูเลือกเกม -->
+            <nav class="game-tabs">
+                <button class="tab-btn active" data-target="jump-game">🏃 เกมกระโดด</button>
+                <button class="tab-btn" data-target="xo-game">⭕ เกม XO</button>
+                <button class="tab-btn" data-target="memory-game">🃏 เกมจับคู่</button>
+            </nav>
+        </header>
 
-        <div class="game-container" id="gameContainer">
-            <canvas id="gameCanvas" width="600" height="200"></canvas>
-            <div class="overlay" id="overlay">
-                <p id="overlayText">พร้อมแล้วใช่ไหม?</p>
-                <button id="startBtn" class="btn primary">เริ่มเกม</button>
+        <!-- เกมที่ 1: Jump Game -->
+        <section id="jump-game" class="game-panel active">
+            <h2>Jump Game</h2>
+            <p class="desc">กด <strong>Spacebar</strong> / <strong>ลูกศรขึ้น</strong> หรือ <strong>แตะกล่องเกม</strong>
+                เพื่อกระโดด</p>
+            <div class="score-bar">
+                <span>คะแนน: <strong id="jumpScore">0</strong></span>
+                <span>สูงสุด: <strong id="jumpBest">0</strong></span>
             </div>
-        </div>
+            <div class="canvas-wrapper" id="jumpWrapper">
+                <canvas id="jumpCanvas" width="600" height="200"></canvas>
+                <div class="overlay" id="jumpOverlay">
+                    <p id="jumpOverlayText">พร้อมลุยไหม?</p>
+                    <button id="jumpStartBtn" class="btn primary">เริ่มเกม</button>
+                </div>
+            </div>
+        </section>
 
-        <div class="footer">
+        <!-- เกมที่ 2: Tic-Tac-Toe (XO) -->
+        <section id="xo-game" class="game-panel">
+            <h2>Tic-Tac-Toe (XO)</h2>
+            <p class="desc" id="xoStatus">ตาของผู้เล่น: <strong>X</strong></p>
+            <div class="xo-board" id="xoBoard">
+                <button class="xo-cell" data-index="0"></button>
+                <button class="xo-cell" data-index="1"></button>
+                <button class="xo-cell" data-index="2"></button>
+                <button class="xo-cell" data-index="3"></button>
+                <button class="xo-cell" data-index="4"></button>
+                <button class="xo-cell" data-index="5"></button>
+                <button class="xo-cell" data-index="6"></button>
+                <button class="xo-cell" data-index="7"></button>
+                <button class="xo-cell" data-index="8"></button>
+            </div>
+            <button id="xoResetBtn" class="btn secondary">เริ่มเกมใหม่</button>
+        </section>
+
+        <!-- เกมที่ 3: Memory Match -->
+        <section id="memory-game" class="game-panel">
+            <h2>Memory Match</h2>
+            <p class="desc">จับคู่การ์ดอิโมจิที่เหมือนกันให้ครบทุกคู่</p>
+            <div class="score-bar">
+                <span>เปิดไปแล้ว: <strong id="memMoves">0</strong> ครั้ง</span>
+                <span>จับคู่ได้: <strong id="memPairs">0</strong>/8</span>
+            </div>
+            <div class="memory-grid" id="memoryGrid"></div>
+            <button id="memResetBtn" class="btn secondary">สลับการ์ดเริ่มใหม่</button>
+        </section>
+
+        <footer class="footer">
             Repository: <a href="https://github.com/022nichapha/project-new-CI-CD"
                 target="_blank">022nichapha/project-new-CI-CD</a>
-        </div>
+        </footer>
     </div>
 
-    <script src="script.js"></script>
+    <script type="module" src="/script.js"></script>
 </body>
 
 </html>
